@@ -134,6 +134,26 @@ svg .el:active{opacity:.75}
 .zeit-zeile input{background:var(--bg);border:1px solid var(--linie);border-radius:8px;padding:.45rem;width:100%;min-width:0;font-size:.85rem}
 .hinweis-box{background:rgba(255,224,102,.07);border:1px solid rgba(255,224,102,.3);color:#efd98a;border-radius:12px;padding:.8rem 1rem;font-size:.82rem;margin-top:1rem}
 
+/* ===== HOCHKANT (Handy): Raumpläne werden gedreht, kein Wischen nötig = */
+.plan-scroll svg.hoch{min-width:0;max-width:520px;margin:0 auto}
+.hochkant .wisch{display:none}
+
+/* ===== QUERFORMAT (Tablet): Navigation links, Pläne groß ============== */
+@media (min-width:900px) and (orientation:landscape){
+  .app{display:grid;grid-template-columns:104px 1fr;grid-template-rows:auto 1fr;min-height:100svh}
+  .navi{position:sticky;top:0;grid-column:1;grid-row:1 / span 2;height:100svh;grid-template-columns:none;grid-auto-rows:92px;align-content:start;
+    padding:1rem 0 0;border-top:0;border-right:1px solid var(--linie)}
+  .kopf{grid-column:2;grid-row:1}
+  main{grid-column:2;grid-row:2;max-width:none;width:100%;padding:1.2rem 1.6rem 2rem}
+  .plan-scroll svg{min-width:0}
+  .wisch{display:none}
+  .gesamt{max-width:720px}
+  #anfragen{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:.8rem}
+  #anfragen .anfrage{margin:0}
+  .toast{bottom:1.4rem}
+  .blatt{top:50%;bottom:auto;transform:translateY(-50%);border-radius:22px;animation:none}
+  .griff{display:none}
+}
 /* ===== BLATT VON UNTEN (Aktionen) ==================================== */
 dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:none;max-height:none;width:100%;height:100%;margin:0}
 dialog::backdrop{background:rgba(0,0,0,.6)}
@@ -365,9 +385,13 @@ function platzSvg(p){
     s += `<text class="nr" x="${p.x}" y="${p.y+(wer?10:18)}" text-anchor="middle" fill="#fff">${p.id}</text>`;
     if (wer) s += `<text class="wer" x="${p.x}" y="${p.y+28}" text-anchor="middle" fill="${c.s}">${wer}</text>`;
   }
+  if (HOCH.matches) s = s.replace(/(<text[\s\S]*<\/text>)/, `<g transform="rotate(-90 ${p.x} ${p.y})">$1</g>`);
   return s + "</g>";
 }
 
+/* Hochkant am Handy: Raum um 90° drehen, Beschriftungen bleiben gerade */
+const HOCH = matchMedia("(orientation: portrait) and (max-width: 700px)");
+HOCH.addEventListener?.("change", () => zeichnen());
 const offeneRaeume = new Set(["gastraum"]);
 function zeichnen(){
   $("uhr").textContent = zeit(jetzt);
@@ -382,9 +406,13 @@ function zeichnen(){
       <button class="bereich-kopf" aria-expanded="${auf}"><span class="ic">${RAUM_ICON[r.id]}</span>
         <span><h2>${r.name}</h2><span class="mini"><span><i style="background:var(--frei)"></i>${fr.length} frei</span><span><i style="background:var(--reserviert)"></i>${zaehle(l,"reserviert")}</span><span><i style="background:var(--belegt)"></i>${zaehle(l,"belegt")}</span><span>· ${fr.reduce((a,p)=>a+p.p,0)} von ${l.reduce((a,p)=>a+p.p,0)} Plätzen frei</span></span></span>
         <span class="pfeil">${PFEIL}</span></button>
-      <div class="bereich-inhalt"><div><div class="plan-scroll"><svg viewBox="0 0 ${r.w} ${r.h}" role="img" aria-label="Raumplan ${r.name}">${r.deko}${l.map(platzSvg).join("")}</svg></div><p class="wisch">← zum Verschieben wischen →</p></div></div>
+      <div class="bereich-inhalt"><div><div class="plan-scroll">${HOCH.matches ? `<svg class="hoch" viewBox="0 0 ${r.h} ${r.w}" role="img" aria-label="Raumplan ${r.name}"><g transform="translate(${r.h} 0) rotate(90)">${r.deko}${l.map(platzSvg).join("")}</g></svg>` : `<svg viewBox="0 0 ${r.w} ${r.h}" role="img" aria-label="Raumplan ${r.name}">${r.deko}${l.map(platzSvg).join("")}</svg>`}</div><p class="wisch">← zum Verschieben wischen →</p></div></div>
     </div>`;
   }).join("");
+  document.body.classList.toggle("hochkant", HOCH.matches);
+  // Deko-Beschriftungen (Küche, Eingang, Bar …) im gedrehten Plan wieder waagerecht stellen
+  if (HOCH.matches) document.querySelectorAll("svg.hoch text").forEach(t => { if (t.closest(".el")) return;
+    const x = t.getAttribute("x"), y = t.getAttribute("y"); t.setAttribute("transform", `rotate(-90 ${x} ${y})`); });
   document.querySelectorAll(".bereich-kopf").forEach(b => b.onclick = () => {
     const id = b.parentElement.dataset.raum; offeneRaeume.has(id) ? offeneRaeume.delete(id) : offeneRaeume.add(id);
     b.parentElement.classList.toggle("offen"); b.setAttribute("aria-expanded", offeneRaeume.has(id));
