@@ -22,7 +22,8 @@ Jede Variante ist **eine einzige Datei**: Aufbau, Gestaltung und Technik, Schrif
 | Öffnungszeiten (steuern auch die Reservierungs-Uhrzeiten) | `OEFFNUNGSZEITEN` |
 | Letzte Reservierung vor Schluss | `LETZTE_RESERVIERUNG_VOR_SCHLUSS` |
 | Reservierungsformular | `RESERVIERUNG` |
-| Reservierungs-Popup + schwebender Knopf (Handy) | `RESERVIERUNGS-POPUP` |
+| Reservierungs-Popup | `RESERVIERUNGS-POPUP` |
+| Schwebender Burger-Knopf („Hunger? Jetzt reservieren“) | `res-schwebend` |
 | Speisekarte | `SPEISEKARTE` |
 | Logo-Platzhalter | `LOGO` |
 | Foto-Platzhalter | `class="bild` |
