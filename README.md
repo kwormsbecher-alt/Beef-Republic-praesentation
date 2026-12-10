@@ -1,29 +1,41 @@
-# Beef Republic – Präsentationsentwurf
+# Beef Republic – Präsentationsentwürfe
 
-Vorschau einer neuen Website für das Restaurant Beef Republic.
+Drei Design-Varianten für die neue Website des Restaurants Beef Republic.
 **Nur Entwurf:** Alle Kontaktdaten, Adressen, Gerichte und Preise sind Beispieldaten.
-Die Seite ist für Suchmaschinen gesperrt (`noindex`).
+Die Seiten sind für Suchmaschinen gesperrt (`noindex`).
 
 ## Dateien
 
-- `index.html` – die ganze Seite (Aufbau, Gestaltung, Technik in einer Datei, Schriften lokal eingebettet)
+- `index.html` – Auswahlseite mit Links zu den drei Varianten
+- `variante-a.html` – „Prime“ (edel, Gold)
+- `variante-b.html` – „Feuer“ (rustikal, Markenrot)
+- `variante-c.html` – „Hearth“ (ruhig, elegant)
 - `karte/speisekarte.pdf` – Beispiel-Speisekarte (wird später im Admin-Bereich ausgetauscht)
 
-## Wo was steht (Suchbegriffe in `index.html`)
+Jede Variante ist **eine einzige Datei**: Aufbau, Gestaltung und Technik, Schriften lokal eingebettet (kein Google Fonts).
+
+## Wo was steht (Suchbegriffe in jeder Variante)
 
 | Was | Suchbegriff |
 |---|---|
-| Farben | `FARBEN` |
-| Öffnungszeiten | `OEFFNUNGSZEITEN` |
+| Farben (dunkel + hell) | `FARBEN` |
+| Öffnungszeiten (steuern auch die Reservierungs-Uhrzeiten) | `OEFFNUNGSZEITEN` |
+| Letzte Reservierung vor Schluss | `LETZTE_RESERVIERUNG_VOR_SCHLUSS` |
+| Reservierungsformular | `RESERVIERUNG` |
 | Speisekarte | `SPEISEKARTE` |
-| Reservierungsformular | `FORMULAR` |
-| Impressum / Datenschutz | `RECHTLICHES` |
+| Logo-Platzhalter | `LOGO` |
+| Foto-Platzhalter | `class="bild` |
 | Gelbe Fragezettel | `class="ph"` |
-| Hell/Dunkel-Modus | `prefers-color-scheme` |
 
 ## Vor dem Livegang
 
-- [ ] Alle gelben Fragezettel (`class="ph"`) beantworten und entfernen
-- [ ] Beispieldaten (Musterstadt, 0123 4567890) durch echte Daten ersetzen
-- [ ] `noindex`-Zeile im Kopf entfernen
-- [ ] Logo und Fotos einsetzen (Suchbegriff `PLATZHALTER`)
+- [ ] Eine Variante auswählen, die anderen löschen
+- [ ] Alle gelben Fragezettel beantworten und entfernen
+- [ ] Beispieldaten (Musterstadt, 0123 4567890, info@example.com) ersetzen
+- [ ] Logo und Fotos einsetzen
+- [ ] Reservierung an PHP-Datei anbinden (Mail an Restaurant + Eingangsbestätigung)
+- [ ] `noindex`-Zeile und den Präsentations-Knopf („Fragen ausblenden“, „Alle Varianten“) entfernen
+
+## Lizenzen
+
+Symbole: [Lucide](https://lucide.dev) (ISC). Schriften: Bebas Neue, Work Sans, Playfair Display, Jost, Cormorant Garamond, Kaushan Script, Rubik Dirt (alle SIL Open Font License).
