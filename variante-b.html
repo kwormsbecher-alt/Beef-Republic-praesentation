@@ -87,6 +87,49 @@ select:disabled{opacity:.6}
 .rein.da{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rein{opacity:1;transform:none}}
 
+/* ===== RESERVIERUNGS-POPUP ===========================================
+   Jeder Knopf mit href="#reservieren" öffnet dieses Fenster, statt nach
+   unten zu scrollen. Farben kommen aus der jeweiligen Variante.
+   Suchbegriff: "RESERVIERUNGS-POPUP"                                   */
+.res-dialog{border:0;padding:0;margin:auto;width:min(520px,94vw);max-height:92svh;overflow:auto;
+  background:var(--flaeche);color:var(--text);border:1px solid var(--linie);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.res-dialog::backdrop{background:rgba(8,6,5,.72);backdrop-filter:blur(4px)}
+.res-dialog[open]{animation:rd-rein .25s ease-out}
+@keyframes rd-rein{from{opacity:0;transform:translateY(20px)}}
+body:has(.res-dialog[open]){overflow:hidden}
+#resDialog form{margin:0;padding:1.6rem;text-align:left;display:block}
+.rd-kopf{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.rd-kopf b{font-size:1.5rem;line-height:1.1}
+.rd-zu{background:none;border:1px solid var(--linie);color:var(--text);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.rd-zu:hover{border-color:var(--akzent);color:var(--akzent)}
+#resDialog .rd-zeile{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:.6rem}
+#resDialog .res-details{grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem;border:0;padding:0;background:none}
+#resDialog .breit{grid-column:1/-1}
+#resDialog label{display:grid;gap:.3rem;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--leise);padding:0;border:0}
+#resDialog input,#resDialog select,#resDialog textarea{font:inherit;font-size:1rem;font-weight:400;letter-spacing:0;text-transform:none;width:100%;
+  color:var(--text);background:var(--bg);border:1px solid var(--linie);border-radius:8px;padding:.8rem .8rem;outline:none;color-scheme:dark light}
+#resDialog input:focus,#resDialog select:focus,#resDialog textarea:focus{border-color:var(--akzent)}
+#resDialog .rd-check{display:flex;gap:.6rem;align-items:flex-start;text-transform:none;letter-spacing:0;font-weight:400;font-size:.85rem}
+#resDialog .rd-check input{width:auto;margin-top:.2rem;accent-color:var(--akzent)}
+#resDialog .rd-senden{width:100%;margin-top:1rem;padding:1rem;border:0;border-radius:8px;background:var(--akzent);color:#fff;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.9rem}
+#resDialog .rd-senden:hover{filter:brightness(1.1)}
+#resDialog .res-hinweis{margin-top:.7rem;color:var(--akzent);font-weight:500}
+#resDialog .rd-klein{font-size:.82rem;color:var(--leise);margin-top:.4rem}
+@media (max-width:600px){
+  .res-dialog{margin:auto 0 0;width:100vw;max-width:100vw;border-radius:16px 16px 0 0}  /* als "Blatt" von unten */
+  #resDialog .rd-zeile{grid-template-columns:1fr 1fr}#resDialog .rd-zeile label:first-child{grid-column:1/-1}
+  #resDialog .res-details{grid-template-columns:1fr}
+}
+
+/* Schwebender Reservieren-Knopf – nur auf dem Handy, immer erreichbar */
+.res-schwebend{display:none}
+@media (max-width:900px){
+  .res-schwebend{display:inline-flex;align-items:center;gap:.5rem;position:fixed;left:50%;transform:translateX(-50%);bottom:1rem;z-index:80;
+    background:var(--akzent);color:#fff;text-decoration:none;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;
+    padding:.95rem 1.5rem;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.45);white-space:nowrap}
+  .fragen-knopf,.varianten-link{bottom:5.2rem}
+}
+
 
 /* ===== FARBEN ========================================================
    Markenrot aus dem Logo + Glut-Orange für Schreibschrift-Akzente.
@@ -445,6 +488,30 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap"><span>© Beef Republic · Restaurant &amp; Catering</span>
     <span><a href="#rechtliches">Impressum</a> · <a href="#rechtliches">Datenschutz</a> <span class="ph">Wer steht im Impressum?</span></span></div>
 </footer>
+<!-- ===== RESERVIERUNGS-POPUP ==========================================
+     Öffnet sich über jeden "Reservieren"-Knopf. Gleiche Logik wie das
+     Formular unten (Uhrzeiten aus OEFFNUNGSZEITEN).                     -->
+<a href="#reservieren" class="res-schwebend"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg>Tisch reservieren</a>
+<dialog class="res-dialog" id="resDialog" aria-labelledby="rdTitel">
+  <form data-reservierung novalidate data-schritt2="Anfrage senden">
+    <div class="rd-kopf"><b id="rdTitel">Tisch reservieren</b><button type="button" class="rd-zu" aria-label="Schließen"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div class="rd-zeile">
+      <label>Datum<input type="date" name="datum" required></label>
+      <label>Uhrzeit<select name="uhrzeit" required></select></label>
+      <label>Personen<select name="personen"><option value="1">1</option><option value="2" selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9+">9+</option></select></label>
+    </div>
+    <div class="res-details">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
+      <label class="breit">E-Mail<input name="email" type="email" required autocomplete="email"></label>
+      <label class="breit">Nachricht (optional)<textarea name="nachricht" rows="2"></textarea></label>
+      <label class="breit rd-check"><input type="checkbox" name="einwilligung" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verwendet werden (siehe Datenschutzerklärung).</span></label>
+    </div>
+    <button class="rd-senden" type="submit">Weiter</button>
+    <p class="res-hinweis" role="status"></p>
+    <p class="rd-klein">Erst nach unserer Bestätigung verbindlich. Lieber anrufen? <a href="tel:+491234567890">0123 4567890</a></p>
+  </form>
+</dialog>
 <a class="varianten-link" href="index.html">← Alle Varianten</a>
 <button class="fragen-knopf" id="fragenKnopf" type="button">Fragen ausblenden</button>
 <script>
@@ -564,6 +631,18 @@ document.querySelectorAll("form[data-reservierung]").forEach(f => {
     hinweis.textContent = "Entwurf: Hier würde die Anfrage jetzt an das Restaurant geschickt. Der Gast bekommt eine Eingangsbestätigung per Mail.";
   });
 });
+
+/* =====================================================================
+   RESERVIERUNGS-POPUP: alle Links auf #reservieren öffnen das Fenster
+   ===================================================================== */
+const resDialog = document.getElementById("resDialog");
+if (resDialog && resDialog.showModal) {
+  document.querySelectorAll('a[href="#reservieren"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); resDialog.showModal();
+  }));
+  resDialog.addEventListener("click", e => { if (e.target === resDialog) resDialog.close(); }); // Klick daneben schließt
+  resDialog.querySelector(".rd-zu").addEventListener("click", () => resDialog.close());
+}
 
 </script>
 </body>
