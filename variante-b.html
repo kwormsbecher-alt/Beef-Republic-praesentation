@@ -252,7 +252,10 @@ header.fest{background:rgba(14,12,11,.94);backdrop-filter:blur(12px);box-shadow:
 .hero h1 span{color:var(--rot);display:block}
 .hero p{max-width:30rem;color:#d6ccc4;margin-bottom:2rem}
 .hero .knoepfe{display:flex;gap:1rem;flex-wrap:wrap}
-.hero-status{display:flex;width:fit-content;align-items:center;gap:.6rem;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:500;margin-bottom:1.4rem;backdrop-filter:blur(6px)}
+.hero-oben{display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;margin-bottom:1.6rem}
+.btn.klein{padding:.6rem 1.1rem;font-size:.78rem;border-radius:999px}
+.btn.klein .icon{width:16px;height:16px}
+.hero-status{display:flex;width:fit-content;align-items:center;gap:.6rem;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);padding:.45rem 1rem;border-radius:999px;font-size:.88rem;font-weight:500;backdrop-filter:blur(6px)}
 .hero-status i{width:9px;height:9px;border-radius:50%;background:#888}
 .hero-status.offen i{background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.25)}
 /* Rundes Siegel (Bild 6) */
@@ -419,7 +422,11 @@ footer .unten{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid #241f1d;
 <section class="hero" id="start">
   <div class="bild "><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /> </svg><span class="ph">Großes Foto: Fleisch vom Grill, gern mit Rauch</span></div>
   <div class="wrap rein">
-    <div class="hero-status" data-status><i></i><span>…</span></div>
+    <!-- Status + Reservier-Knopf direkt darunter -->
+    <div class="hero-oben">
+      <div class="hero-status" data-status><i></i><span>…</span></div>
+      <a href="#reservieren" class="btn klein"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg>Tisch reservieren</a>
+    </div>
     <span class="schrift">Aus eigener Manufaktur.</span>
     <h1>Echtes Fleisch.<span>Richtig gemacht.</span></h1>
     <p>Eigene Rezepte, eigene Verarbeitung und zum größten Teil aus der Region. Seit 2018 bringen wir das auf den Tisch.</p>
