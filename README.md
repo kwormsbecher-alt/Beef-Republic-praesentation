@@ -10,6 +10,7 @@ Die Seiten sind für Suchmaschinen gesperrt (`noindex`).
 - `variante-a.html` – „Prime“ (edel, Gold)
 - `variante-b.html` – „Feuer“ (rustikal, Markenrot)
 - `variante-c.html` – „Hearth“ (ruhig, elegant)
+- `admin.html` – Admin-Bereich als DEMO (Tischplan, Anfragen, Speisekarte, Öffnungszeiten – alles simuliert)
 - `karte/speisekarte.pdf` – Beispiel-Speisekarte (wird später im Admin-Bereich ausgetauscht)
 
 Jede Variante ist **eine einzige Datei**: Aufbau, Gestaltung und Technik, Schriften lokal eingebettet (kein Google Fonts).
