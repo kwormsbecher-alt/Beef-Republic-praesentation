@@ -43,6 +43,10 @@ h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spaci
 .login input{background:var(--bg);border:1px solid var(--linie);border-radius:10px;padding:.85rem;font-size:1rem;text-transform:none;letter-spacing:0;font-weight:400}
 .login small{display:block;color:var(--leise);margin-top:.9rem;font-size:.8rem;text-align:center}
 .app[hidden],.login[hidden]{display:none}
+.vergessen{margin-top:1rem;text-align:center;font-size:.85rem}
+.vergessen summary{cursor:pointer;color:var(--leise);text-decoration:underline;list-style:none}
+.vergessen summary::-webkit-details-marker{display:none}
+.vergessen p{text-align:left;background:var(--bg);border:1px solid var(--linie);border-radius:10px;padding:.8rem;margin-top:.6rem;color:var(--text);line-height:1.45}
 
 /* ===== APP-RAHMEN ==================================================== */
 .kopf{position:sticky;top:0;z-index:20;background:rgba(11,9,8,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linie);padding:.6rem 1rem .5rem}
@@ -165,6 +169,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <label>Benutzer<input value="betreiber" autocomplete="off"></label>
     <label>Passwort<input type="password" value="demo" autocomplete="off"></label>
     <button class="ok" style="width:100%;padding:1rem" type="submit">Anmelden</button>
+    <details class="vergessen"><summary>Passwort vergessen?</summary>
+      <p>Kein Problem: Kurze Nachricht an deinen Webbetreuer. Er setzt ein <b>Einmal-Passwort</b>, mit dem du dich anmeldest – danach legst du sofort dein eigenes neues Passwort fest. So kennt außer dir niemand dein Passwort.</p></details>
     <small>Demo: einfach „Anmelden“ tippen.<br>Tipp: Im Browser „Zum Home-Bildschirm“ – dann ist es eine App.</small>
   </form>
 </section>
