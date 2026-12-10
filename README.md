@@ -31,6 +31,7 @@ Jede Variante ist **eine einzige Datei**: Aufbau, Gestaltung und Technik, Schrif
 | Design-Panel (Präsentation: Variante, Schriften, Farbe, Hell/Dunkel) | `DESIGN-PANEL` |
 | Öffnungs-Status („Wir öffnen in 10 Min.“ usw.) | `BALD_MINUTEN` |
 | Personen mit Minus/Plus | `MAX_PERSONEN` |
+| Kinderstühle (+1 Platz) und Hinweis für große Gruppen | `GROSSE_GRUPPE_AB` |
 | Foto-Platzhalter | `class="bild` |
 | Gelbe Fragezettel | `class="ph"` |
 

@@ -252,7 +252,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   </nav>
 </div>
 
-<dialog id="blattDlg"><div class="blatt" id="blatt"></div></dialog>
+<dialog id="blattDlg"><div class="blatt" id="blatt" tabindex="-1" style="outline:none"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -338,11 +338,12 @@ plaetze.forEach(p => {
 const anfragen = [];
 let gruppenNr = 1;
 function neueAnfrage(still){
-  const personen = zufall([2,2,3,4,4,5,6,8]);
+  const personen = zufall([2,2,3,4,4,5,6,8,10,12]);
+  const kinder = zufall([0,0,0,0,1,1,2]);
   const wunsch = zufall(WUENSCHE);
-  anfragen.unshift({ id:Math.random(), name:zufall(NAMEN), personen, um:plusMin(jetzt,30*(1+Math.floor(Math.random()*8))),
+  anfragen.unshift({ id:Math.random(), name:zufall(NAMEN), personen, kinder, um:plusMin(jetzt,30*(1+Math.floor(Math.random()*8))),
     tel:"0123 " + Math.floor(1e6+Math.random()*8e6), bereich:zufall(["", "", "gastraum","terrasse","lounge"]),
-    aufteilen: wunsch.includes("getrennte") || (personen>=6 && Math.random()<.35), wunsch, status:"offen" });
+    aufteilen: wunsch.includes("getrennte") || (personen>=6 && Math.random()<.35), wunsch: kinder && wunsch==="Kinderstuhl bitte" ? "" : wunsch, status:"offen" });
   if (!still) toast("🔔 Neue Online-Anfrage");
   zeichnen();
 }
@@ -428,7 +429,7 @@ function zeichnen(){
     const el = document.createElement("div"); el.className = "anfrage";
     const bereich = a.bereich ? RAEUME.find(r=>r.id===a.bereich).name : "egal";
     el.innerHTML = `<div class="anfrage-kopf"><div><b>${a.name}</b><div style="color:var(--leise);font-size:.85rem">📞 ${a.tel}</div></div><div class="wann">${zeit(a.um)}<small>heute</small></div></div>
-      <div class="tags"><span class="tag">👥 ${a.personen} Personen</span><span class="tag">📍 ${bereich}</span>${a.aufteilen?'<span class="tag gelb">✂️ möchte aufgeteilt sitzen</span>':""}</div>
+      <div class="tags"><span class="tag">👥 ${a.personen} Personen</span>${a.kinder?`<span class="tag">🪑 ${a.kinder} Kinderstuhl${a.kinder>1?"e":""}</span><span class="tag gelb">= ${bedarf(a)} Plätze</span>`:""}${bedarf(a)>8?'<span class="tag gelb">👥 große Gruppe</span>':""}<span class="tag">📍 ${bereich}</span>${a.aufteilen?'<span class="tag gelb">✂️ möchte aufgeteilt sitzen</span>':""}</div>
       ${a.wunsch?`<div class="wunsch">💬 ${a.wunsch}</div>`:""}
       <div class="knoepfe"><button class="nein">Ablehnen</button><button class="ok">Platz zuweisen</button></div>`;
     el.querySelector(".ok").onclick = () => zuweisen(a);
@@ -436,7 +437,7 @@ function zeichnen(){
     $("anfragen").appendChild(el);
   });
   $("erledigtZahl").textContent = fertig.length;
-  $("erledigt").innerHTML = fertig.map(a => `<div class="zeile"><span>${a.name} · ${a.personen} P · ${zeit(a.um)}</span><span>${a.status==="abgelehnt"?"abgelehnt":"✔ "+a.plaetze.join(" + ")}</span></div>`).join("");
+  $("erledigt").innerHTML = fertig.map(a => `<div class="zeile"><span>${a.name} · ${bedarf(a)} Pl. · ${zeit(a.um)}</span><span>${a.status==="abgelehnt"?"abgelehnt":"✔ "+a.plaetze.join(" + ")}</span></div>`).join("");
 }
 
 /* =====================================================================
@@ -444,23 +445,31 @@ function zeichnen(){
    leere Stühle, Wunschbereich zuerst). Bei "aufteilen"-Wunsch oder wenn
    nichts einzeln passt: 2 Plätze im selben Bereich, möglichst nah.
    ===================================================================== */
+const bedarf = a => a.personen + (a.kinder||0);   // Kinderstuhl = +1 Platz
 function vorschlaege(a){
-  const frei = plaetze.filter(p => p.status==="frei" && (p.typ!=="barhocker" || a.personen===1));
+  const n = bedarf(a);
+  const frei = plaetze.filter(p => p.status==="frei" && (p.typ!=="barhocker" || n===1));
   const strafe = p => (a.bereich && p.raum!==a.bereich ? 100 : 0);
-  const einzeln = frei.filter(p=>p.p>=a.personen).map(p=>({liste:[p], rest:p.p-a.personen, wert:(p.p-a.personen)*10+strafe(p)}))
+  const einzeln = frei.filter(p=>p.p>=n).map(p=>({liste:[p], rest:p.p-n, wert:(p.p-n)*10+strafe(p)}))
                       .sort((x,y)=>x.wert-y.wert).slice(0,4);
-  let paare = [];
   const wunschFehlt = a.bereich && !einzeln.some(v=>v.liste[0].raum===a.bereich);   // im Wunschbereich passt kein Einzelplatz
+  let kombis = [];
   if (a.aufteilen || !einzeln.length || wunschFehlt) {
     const t = frei.filter(p=>p.typ!=="barhocker" && p.p>=2);
-    for (let i=0;i<t.length;i++) for (let j=i+1;j<t.length;j++) {
+    const abstand = (x,y) => Math.hypot(x.x-y.x, x.y-y.y)/40;
+    for (let i=0;i<t.length;i++) for (let j=i+1;j<t.length;j++) {           // 2 Plätze
       const x=t[i], y=t[j]; if (x.raum!==y.raum) continue;
-      const sum = x.p+y.p; if (sum < a.personen) continue;
-      paare.push({liste:[x,y], rest:sum-a.personen, wert:(sum-a.personen)*10+strafe(x)+Math.hypot(x.x-y.x,x.y-y.y)/40});
+      const sum = x.p+y.p; if (sum < n) continue;
+      kombis.push({liste:[x,y], rest:sum-n, wert:(sum-n)*10+strafe(x)+abstand(x,y)});
     }
-    paare = paare.sort((x,y)=>x.wert-y.wert).slice(0,4);
+    if (!kombis.length) for (let i=0;i<t.length;i++) for (let j=i+1;j<t.length;j++) for (let k=j+1;k<t.length;k++) {   // 3 Plätze (große Gruppen)
+      const x=t[i], y=t[j], z=t[k]; if (x.raum!==y.raum || x.raum!==z.raum) continue;
+      const sum = x.p+y.p+z.p; if (sum < n) continue;
+      kombis.push({liste:[x,y,z], rest:sum-n, wert:(sum-n)*10+strafe(x)+abstand(x,y)+abstand(y,z)+abstand(x,z)});
+    }
+    kombis = kombis.sort((x,y)=>x.wert-y.wert).slice(0,4);
   }
-  return {einzeln: a.aufteilen ? einzeln.slice(0,2) : einzeln, paare};
+  return {einzeln: a.aufteilen ? einzeln.slice(0,2) : einzeln, paare: kombis};
 }
 function abschnitt(t){ return Object.assign(document.createElement("div"),{className:"abschnitt",textContent:t}); }
 function zuweisen(a){
@@ -473,7 +482,7 @@ function zuweisen(a){
     b.innerHTML = `<span>${ids}<small>${v.liste[0].raumName} · ${groesse} Plätze · ${typen}</small></span>${gut}`;
     b.onclick = () => {
       const g = gruppenNr++;
-      v.liste.forEach(p => Object.assign(p, {status:"reserviert", name:a.name, personen:a.personen, um:a.um, gruppe:v.liste.length>1?g:null, notiz:a.wunsch}));
+      v.liste.forEach(p => Object.assign(p, {status:"reserviert", name:a.name, personen:bedarf(a), um:a.um, gruppe:v.liste.length>1?g:null, notiz:a.wunsch}));
       a.status = "bestaetigt"; a.plaetze = v.liste.map(p=>p.id);
       schliessen(); toast(`✔ ${a.name}: ${ids} ist jetzt gelb`); zeichnen();
     };
@@ -481,10 +490,10 @@ function zuweisen(a){
   };
   const box = document.createElement("div"); box.className = "aktionen";
   if (einzeln.length) { box.append(abschnitt(a.aufteilen ? "Oder doch ein Platz" : "Vorschläge")); einzeln.forEach(v=>box.append(knopf(v))); }
-  if (paare.length) { box.append(abschnitt(a.aufteilen ? "Aufgeteilt auf 2 Plätze" : "Zusammengestellt aus 2 Plätzen")); paare.forEach(v=>box.append(knopf(v))); }
+  if (paare.length) { box.append(abschnitt(a.aufteilen ? "Aufgeteilt" : `Zusammengestellt aus ${paare[0].liste.length} Plätzen`)); paare.forEach(v=>box.append(knopf(v))); }
   if (!einzeln.length && !paare.length) box.append(Object.assign(document.createElement("div"),{className:"leer",textContent:"Gerade kein passender Platz frei – bitte telefonisch klären."}));
   box.append(btn("a-grau","Abbrechen",()=>{}));
-  oeffnen(`${a.name} · ${a.personen} Personen`, `${zeit(a.um)} Uhr${a.aufteilen?" · möchte aufgeteilt sitzen":""}${a.wunsch?" · „"+a.wunsch+"“":""}`, box);
+  oeffnen(`${a.name} · ${bedarf(a)} Plätze`, `${a.personen} Personen${a.kinder?` + ${a.kinder} Kinderstuhl${a.kinder>1?"e":""}`:""} · ${zeit(a.um)} Uhr${a.aufteilen?" · möchte aufgeteilt sitzen":""}${a.wunsch?" · „"+a.wunsch+"“":""}`, box);
 }
 
 /* =====================================================================
@@ -526,6 +535,7 @@ function oeffnen(titel, sub, inhalt){
   const b = $("blatt"); b.innerHTML = `<div class="griff"></div><h3></h3><p class="sub"></p>`;
   b.querySelector("h3").textContent = titel; b.querySelector(".sub").textContent = sub; b.append(inhalt);
   $("blattDlg").showModal();
+  b.focus({preventScroll:true});   // sonst springt der Fokus ins erste Feld und die Handy-Tastatur geht auf
 }
 function schliessen(){ $("blattDlg").close(); }
 $("blattDlg").addEventListener("click", e => { if (e.target.id==="blattDlg") schliessen(); });

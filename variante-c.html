@@ -227,6 +227,16 @@ form[data-reservierung] textarea{min-height:5.5rem;padding:.8rem .9rem}
 .dp-admin .icon{width:16px;height:16px}
 .admin-link{display:inline-flex;align-items:center;gap:.3rem;opacity:.75}.admin-link .icon{width:14px;height:14px}
 
+/* ===== KINDERSTÜHLE + GROSSE GRUPPEN =================================== */
+form[data-reservierung] .kinder-zeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.8rem;align-items:center;margin:.7rem 0 .2rem}
+form[data-reservierung] .kinder-text{font-size:.8rem;line-height:1.4;color:var(--leise);margin:0;text-transform:none;letter-spacing:0}
+form[data-reservierung] .plaetze-info{display:block;color:var(--text);font-weight:600;margin-top:.2rem}
+form[data-reservierung] .plaetze-info:empty{display:none}
+form[data-reservierung] .gross-gruppe{margin:.6rem 0 0;padding:.7rem .9rem;border-radius:10px;font-size:.85rem;line-height:1.45;
+  background:color-mix(in srgb,var(--akzent) 12%,transparent);border:1px solid color-mix(in srgb,var(--akzent) 45%,transparent);color:var(--text)}
+form[data-reservierung] .gross-gruppe[hidden]{display:none}
+@media (max-width:420px){form[data-reservierung] .kinder-zeile{grid-template-columns:1fr}}
+
 
 /* ===== FARBEN ======================================================== */
 :root{
@@ -546,12 +556,17 @@ footer .name::before,footer .name::after{content:"";flex:1;max-width:340px;heigh
 <a href="#reservieren" class="res-schwebend" aria-label="Tisch reservieren"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 16H4a2 2 0 1 1 0-4h16a2 2 0 1 1 0 4h-4.25" /> <path d="M5 12a2 2 0 0 1-2-2 9 7 0 0 1 18 0 2 2 0 0 1-2 2" /> <path d="M5 16a2 2 0 0 0-2 2 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 2 2 0 0 0-2-2" /> <path d="m6.67 12 6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2" /> </svg><span class="rs-text"><b>Hunger?</b> Jetzt reservieren</span></a>
 <dialog class="res-dialog" id="resDialog" aria-labelledby="rdTitel">
   <form data-reservierung novalidate data-schritt2="Anfrage senden">
-    <div class="rd-kopf"><b id="rdTitel">Tisch reservieren</b><button type="button" class="rd-zu" aria-label="Schließen"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
+    <div class="rd-kopf"><b id="rdTitel" tabindex="-1" style="outline:none">Tisch reservieren</b><button type="button" class="rd-zu" aria-label="Schließen"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg></button></div>
     <div class="rd-zeile">
       <label>Datum<input type="date" name="datum" required></label>
       <label>Uhrzeit<select name="uhrzeit" required></select></label>
       <label>Personen<div class="stepper"><button type="button" data-d="-1" aria-label="Eine Person weniger">−</button><input name="personen" value="2" readonly inputmode="none" aria-live="polite"><button type="button" data-d="1" aria-label="Eine Person mehr">+</button></div><span class="stepper-hinweis"></span></label>
     </div>
+    <div class="kinder-zeile">
+      <label>Kinderstühle<div class="stepper" data-min="0" data-max="4"><button type="button" data-d="-1" aria-label="Ein Kinderstuhl weniger">−</button><input name="kinderstuehle" value="0" readonly inputmode="none"><button type="button" data-d="1" aria-label="Ein Kinderstuhl mehr">+</button></div></label>
+      <p class="kinder-text">Kleinkinder im Kinderstuhl hier zählen – jeder Kinderstuhl braucht einen Platz am Tisch (+1).<b class="plaetze-info" aria-live="polite"></b></p>
+    </div>
+    <p class="gross-gruppe" hidden>👥 Große Gruppe? Super! Ab 9 Plätzen stellen wir Tische zusammen. Schreibt unten gern dazu, wie ihr sitzen möchtet oder ob ihr zusätzliche Stühle braucht.</p>
     <div class="res-details">
       <label>Name<input name="name" required autocomplete="name"></label>
       <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
@@ -749,18 +764,38 @@ function statusAktualisieren() {
 }
 statusAktualisieren(); setInterval(statusAktualisieren, 60000);
 
-/* --- Personen-Auswahl mit Minus/Plus (class="stepper") ------------- */
+/* --- Minus/Plus-Auswahl (class="stepper") ----------------------------
+   Personen: 1 bis MAX_PERSONEN. Kinderstühle: data-min="0" data-max="4".  */
 const MAX_PERSONEN = 20;
 document.querySelectorAll(".stepper").forEach(st => {
   const feld = st.querySelector("input"), hinweis = st.parentElement.querySelector(".stepper-hinweis");
+  const min = st.dataset.min !== undefined ? +st.dataset.min : 1, max = st.dataset.max !== undefined ? +st.dataset.max : MAX_PERSONEN;
   const setze = n => {
-    n = Math.max(1, Math.min(MAX_PERSONEN, n)); feld.value = n;
-    st.querySelector("[data-d='-1']").disabled = n <= 1;
-    st.querySelector("[data-d='1']").disabled = n >= MAX_PERSONEN;
-    if (hinweis) hinweis.textContent = n >= MAX_PERSONEN ? `Mehr als ${MAX_PERSONEN} Personen? Bitte rufen Sie uns an.` : "";
+    n = Math.max(min, Math.min(max, n)); feld.value = n;
+    st.querySelector("[data-d='-1']").disabled = n <= min;
+    st.querySelector("[data-d='1']").disabled = n >= max;
+    if (hinweis && feld.name === "personen") hinweis.textContent = n >= max ? `Mehr als ${max} Personen? Bitte rufen Sie uns an.` : "";
+    feld.dispatchEvent(new Event("input", {bubbles:true}));
   };
   st.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setze(+feld.value + +b.dataset.d)));
-  setze(+feld.value || 2);
+  setze(feld.value === "" ? min : +feld.value);
+});
+
+/* --- Plätze-Rechnung: Personen + Kinderstühle, Hinweis für große Gruppen */
+const GROSSE_GRUPPE_AB = 9;   // ab so vielen Plätzen werden Tische zusammengestellt
+document.querySelectorAll("form[data-reservierung]").forEach(f => {
+  const pers = f.querySelector("[name=personen]"), kids = f.querySelector("[name=kinderstuehle]");
+  const info = f.querySelector(".plaetze-info"), gross = f.querySelector(".gross-gruppe"), wunsch = f.querySelector("[name=nachricht]");
+  if (!pers || !kids || !info) return;
+  const normalText = wunsch ? wunsch.placeholder : "";
+  const rechne = () => {
+    const p = +pers.value || 1, k = +kids.value || 0, summe = p + k;
+    info.textContent = k ? `Plätze am Tisch: ${summe} (${p} ${p===1?"Person":"Personen"} + ${k} Kinderstuhl${k>1?"e":""})` : "";
+    const istGross = summe >= GROSSE_GRUPPE_AB;
+    if (gross) gross.hidden = !istGross;
+    if (wunsch) wunsch.placeholder = istGross ? "z. B. eine lange Tafel oder mehrere Tische, zusätzliche Stühle …" : normalText;
+  };
+  pers.addEventListener("input", rechne); kids.addEventListener("input", rechne); rechne();
 });
 
 /* --- Kopfzeile bekommt Hintergrund beim Scrollen -------------------- */
@@ -829,7 +864,8 @@ document.querySelectorAll("form[data-reservierung]").forEach(f => {
     if (uhr.disabled) { hinweis.textContent = "Bitte einen anderen Tag wählen."; return; }
     if (!f.classList.contains("offen")) {               // Schritt 1 → 2
       f.classList.add("offen"); knopf.textContent = knopf.dataset.schritt2 || "Anfrage senden";
-      f.querySelector(".res-details input").focus(); return;
+      if (matchMedia("(pointer: fine)").matches) f.querySelector(".res-details input").focus();   // am Handy keine Tastatur aufpoppen lassen
+      return;
     }
     if (!f.reportValidity()) return;
     hinweis.textContent = "Entwurf: Hier würde die Anfrage jetzt an das Restaurant geschickt. Der Gast bekommt eine Eingangsbestätigung per Mail.";
@@ -844,7 +880,7 @@ if (schwebend) { const s = () => schwebend.classList.toggle("lang", scrollY > 15
 const resDialog = document.getElementById("resDialog");
 if (resDialog && resDialog.showModal) {
   document.querySelectorAll('a[href="#reservieren"]').forEach(a => a.addEventListener("click", e => {
-    e.preventDefault(); resDialog.showModal();
+    e.preventDefault(); resDialog.showModal(); document.getElementById("rdTitel").focus({preventScroll:true});
   }));
   resDialog.addEventListener("click", e => { if (e.target === resDialog) resDialog.close(); }); // Klick daneben schließt
   resDialog.querySelector(".rd-zu").addEventListener("click", () => resDialog.close());
