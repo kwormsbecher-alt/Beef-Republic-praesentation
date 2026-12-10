@@ -597,7 +597,9 @@ footer .unten{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid #241f1d;
           <label>Name<input name="name" required autocomplete="name"></label>
           <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
           <label class="breit">E-Mail<input name="email" type="email" required autocomplete="email"></label>
-          <label class="breit">Nachricht (optional)<textarea name="nachricht" rows="2"></textarea></label>
+          <label class="breit">Bereich (Wunsch)<select name="bereich"><option value="">Egal – Hauptsache lecker</option><option value="gastraum">Gastraum</option><option value="terrasse">Terrasse</option><option value="lounge">Lounge &amp; Bar</option></select></label>
+          <label class="breit check"><input type="checkbox" name="aufteilen"><span>Wir möchten auf mehrere Tische aufgeteilt sitzen (z. B. zwei Familien)</span></label>
+          <label class="breit">Besondere Wünsche (optional)<textarea name="nachricht" rows="2" placeholder="z. B. Kinderstuhl, Geburtstag, ruhiger Platz"></textarea></label>
           <label class="breit check"><input type="checkbox" name="einwilligung" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verwendet werden. Mehr in der <a href="#rechtliches">Datenschutzerklärung</a>.</span></label>
         </div>
         <button class="btn" type="submit">Weiter</button>
@@ -632,7 +634,7 @@ footer .unten{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid #241f1d;
       <p style="margin-top:.8rem;font-size:.82rem"><span class="ph">Links zu Instagram, Facebook und Google-Profil?</span></p></div>
   </div>
   <div class="wrap unten"><span>© Beef Republic · Restaurant &amp; Catering</span>
-    <span><a href="#rechtliches">Impressum</a> · <a href="#rechtliches">Datenschutz</a> · <a class="admin-link" href="admin.html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg>Admin-Login</a> <span class="ph">Wer steht im Impressum?</span></span></div>
+    <span><a href="#rechtliches">Impressum</a> · <a href="#rechtliches">Datenschutz</a> <span class="ph">Wer steht im Impressum?</span></span></div>
 </footer>
 <!-- ===== RESERVIERUNGS-POPUP ==========================================
      Öffnet sich über jeden "Reservieren"-Knopf. Gleiche Logik wie das
@@ -650,7 +652,9 @@ footer .unten{margin-top:3.5rem;padding-top:1.4rem;border-top:1px solid #241f1d;
       <label>Name<input name="name" required autocomplete="name"></label>
       <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
       <label class="breit">E-Mail<input name="email" type="email" required autocomplete="email"></label>
-      <label class="breit">Nachricht (optional)<textarea name="nachricht" rows="2"></textarea></label>
+      <label class="breit">Bereich (Wunsch)<select name="bereich"><option value="">Egal – Hauptsache lecker</option><option value="gastraum">Gastraum</option><option value="terrasse">Terrasse</option><option value="lounge">Lounge &amp; Bar</option></select></label>
+      <label class="breit rd-check"><input type="checkbox" name="aufteilen"><span>Wir möchten auf mehrere Tische aufgeteilt sitzen (z. B. zwei Familien)</span></label>
+      <label class="breit">Besondere Wünsche (optional)<textarea name="nachricht" rows="2" placeholder="z. B. Kinderstuhl, Geburtstag, ruhiger Platz"></textarea></label>
       <label class="breit rd-check"><input type="checkbox" name="einwilligung" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verwendet werden (siehe Datenschutzerklärung).</span></label>
     </div>
     <button class="rd-senden" type="submit">Weiter</button>

@@ -537,7 +537,7 @@ footer .name::before,footer .name::after{content:"";flex:1;max-width:340px;heigh
       <div><h4>Kontakt</h4><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Musterstra%C3%9Fe+1+12345+Musterstadt" target="_blank" rel="noopener">Musterstraße 1<br>12345 Musterstadt</a></p><p style="margin-top:.8rem"><a href="tel:+491234567890">0123 4567890</a><br><a href="mailto:info@example.com">info@example.com</a></p></div>
       <div><h4>Folgen Sie uns</h4><div class="social"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg></a></div><p style="margin-top:.8rem"><span class="ph">Links zu Insta & Facebook?</span></p></div>
     </div>
-    <div class="unten" id="rechtliches"><span>© Beef Republic</span><a href="#rechtliches">Impressum</a><a href="#rechtliches">Datenschutz</a><a class="admin-link" href="admin.html"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg>Admin-Login</a><span class="ph">Wer steht im Impressum?</span></div>
+    <div class="unten" id="rechtliches"><span>© Beef Republic</span><a href="#rechtliches">Impressum</a><a href="#rechtliches">Datenschutz</a><span class="ph">Wer steht im Impressum?</span></div>
   </div>
 </footer>
 <!-- ===== RESERVIERUNGS-POPUP ==========================================
@@ -556,7 +556,9 @@ footer .name::before,footer .name::after{content:"";flex:1;max-width:340px;heigh
       <label>Name<input name="name" required autocomplete="name"></label>
       <label>Telefon<input name="telefon" type="tel" required autocomplete="tel"></label>
       <label class="breit">E-Mail<input name="email" type="email" required autocomplete="email"></label>
-      <label class="breit">Nachricht (optional)<textarea name="nachricht" rows="2"></textarea></label>
+      <label class="breit">Bereich (Wunsch)<select name="bereich"><option value="">Egal – Hauptsache lecker</option><option value="gastraum">Gastraum</option><option value="terrasse">Terrasse</option><option value="lounge">Lounge &amp; Bar</option></select></label>
+      <label class="breit rd-check"><input type="checkbox" name="aufteilen"><span>Wir möchten auf mehrere Tische aufgeteilt sitzen (z. B. zwei Familien)</span></label>
+      <label class="breit">Besondere Wünsche (optional)<textarea name="nachricht" rows="2" placeholder="z. B. Kinderstuhl, Geburtstag, ruhiger Platz"></textarea></label>
       <label class="breit rd-check"><input type="checkbox" name="einwilligung" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung verwendet werden (siehe Datenschutzerklärung).</span></label>
     </div>
     <button class="rd-senden" type="submit">Weiter</button>
