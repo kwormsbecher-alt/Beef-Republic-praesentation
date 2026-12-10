@@ -141,6 +141,25 @@ body:has(.res-dialog[open]){overflow:hidden}
 .fragen-knopf{right:auto;left:1rem;bottom:4rem}
 @media (max-width:600px){.fragen-knopf{bottom:5.6rem}.varianten-link{bottom:9rem}}
 
+/* ===== STATUS-PUNKT (offen / bald / zu) =============================== */
+[data-status] i{transition:background .3s}
+[data-status].bald i{background:#F5B83D!important;box-shadow:0 0 0 4px rgba(245,184,61,.25)!important}
+
+/* ===== PERSONEN MIT MINUS/PLUS ======================================== */
+.stepper{display:grid;grid-template-columns:48px 1fr 48px;align-items:stretch;border:1px solid var(--linie);border-radius:8px;overflow:hidden;background:var(--bg);min-height:3rem}
+.stepper button{border:0;background:transparent;color:var(--text);font-size:1.4rem;line-height:1;display:grid;place-items:center}
+@media (hover:hover){.stepper button:hover:not(:disabled){background:var(--akzent);color:#fff}}
+.stepper button:active:not(:disabled){background:var(--akzent);color:#fff}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper input{border:0!important;background:transparent!important;text-align:center;font-weight:600;font-size:1.05rem!important;padding:0!important;min-width:0;width:100%;color:var(--text);outline:none;border-radius:0!important}
+.stepper-hinweis{font-size:.8rem;color:var(--akzent);text-transform:none;letter-spacing:0;font-weight:500;min-height:0}
+
+/* ===== DATUMSFELD: auf iPad/iPhone nicht breiter als die Spalte ======== */
+form[data-reservierung] label{min-width:0}
+form[data-reservierung] select,form[data-reservierung] input:not([type=checkbox]),.stepper{min-height:3.2rem;box-sizing:border-box}
+form[data-reservierung] input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;display:block;text-align:left}
+form[data-reservierung] input[type=date]::-webkit-date-and-time-value{text-align:left}
+
 
 /* ===== FARBEN ======================================================== */
 :root{
@@ -464,7 +483,7 @@ footer .name::before,footer .name::after{content:"";flex:1;max-width:340px;heigh
     <div class="rd-zeile">
       <label>Datum<input type="date" name="datum" required></label>
       <label>Uhrzeit<select name="uhrzeit" required></select></label>
-      <label>Personen<select name="personen"><option value="1">1</option><option value="2" selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="9+">9+</option></select></label>
+      <label>Personen<div class="stepper"><button type="button" data-d="-1" aria-label="Eine Person weniger">−</button><input name="personen" value="2" readonly inputmode="none" aria-live="polite"><button type="button" data-d="1" aria-label="Eine Person mehr">+</button></div><span class="stepper-hinweis"></span></label>
     </div>
     <div class="res-details">
       <label>Name<input name="name" required autocomplete="name"></label>
@@ -515,15 +534,60 @@ document.querySelectorAll("[data-zeiten]").forEach(tabelle => {
   });
 });
 
-/* --- "Jetzt geöffnet"-Anzeige (data-status) ------------------------- */
-(function(){
-  const j = new Date(), min = j.getHours()*60 + j.getMinutes();
-  const offen = OEFFNUNGSZEITEN[wochentag(j)][1].some(([a,b]) => min >= zuMin(a) && min < zuMin(b));
+/* --- Öffnungs-Status (überall, wo data-status steht) ---------------
+   Zeigt z. B. "Jetzt geöffnet · bis 22:00", "Wir öffnen in 10 Min.",
+   "Schließt bald · 21:45" oder "Geschlossen · öffnet morgen um 11:30".
+   Wird jede Minute neu berechnet.                                      */
+const BALD_MINUTEN = 30;   // ab wann "öffnet bald" / "schließt bald" gilt
+function oeffnungsStatus(jetzt = new Date()) {
+  const tag = wochentag(jetzt), min = jetzt.getHours()*60 + jetzt.getMinutes();
+  for (const [a,b] of OEFFNUNGSZEITEN[tag][1]) {
+    if (min >= zuMin(a) && min < zuMin(b)) {
+      const rest = zuMin(b) - min;
+      return rest <= BALD_MINUTEN
+        ? {art:"bald", text:`Schließt bald · um ${b} Uhr`}
+        : {art:"offen", text:`Jetzt geöffnet · bis ${b} Uhr`};
+    }
+  }
+  // geschlossen: nächste Öffnung suchen (heute später oder an den nächsten Tagen)
+  for (let i = 0; i < 8; i++) {
+    const t = (tag + i) % 7;
+    for (const [a] of OEFFNUNGSZEITEN[t][1]) {
+      if (i === 0 && zuMin(a) <= min) continue;
+      if (i === 0) {
+        const bis = zuMin(a) - min;
+        if (bis <= BALD_MINUTEN) return {art:"bald", text:`Wir öffnen in ${bis} Min.`};
+        return {art:"zu", text:`Geschlossen · öffnet heute um ${a} Uhr`};
+      }
+      const wann = i === 1 ? "morgen" : OEFFNUNGSZEITEN[t][0];
+      return {art:"zu", text:`Geschlossen · öffnet ${wann} um ${a} Uhr`};
+    }
+  }
+  return {art:"zu", text:"Gerade geschlossen"};
+}
+function statusAktualisieren() {
+  const s = oeffnungsStatus();
   document.querySelectorAll("[data-status]").forEach(el => {
-    el.classList.toggle("offen", offen);
-    el.querySelector("span").textContent = offen ? "Jetzt geöffnet" : "Gerade geschlossen";
+    el.classList.toggle("offen", s.art === "offen");
+    el.classList.toggle("bald", s.art === "bald");
+    el.querySelector("span").textContent = s.text;
   });
-})();
+}
+statusAktualisieren(); setInterval(statusAktualisieren, 60000);
+
+/* --- Personen-Auswahl mit Minus/Plus (class="stepper") ------------- */
+const MAX_PERSONEN = 20;
+document.querySelectorAll(".stepper").forEach(st => {
+  const feld = st.querySelector("input"), hinweis = st.parentElement.querySelector(".stepper-hinweis");
+  const setze = n => {
+    n = Math.max(1, Math.min(MAX_PERSONEN, n)); feld.value = n;
+    st.querySelector("[data-d='-1']").disabled = n <= 1;
+    st.querySelector("[data-d='1']").disabled = n >= MAX_PERSONEN;
+    if (hinweis) hinweis.textContent = n >= MAX_PERSONEN ? `Mehr als ${MAX_PERSONEN} Personen? Bitte rufen Sie uns an.` : "";
+  };
+  st.querySelectorAll("button").forEach(b => b.addEventListener("click", () => setze(+feld.value + +b.dataset.d)));
+  setze(+feld.value || 2);
+});
 
 /* --- Kopfzeile bekommt Hintergrund beim Scrollen -------------------- */
 const kopf = document.getElementById("kopf");

@@ -25,7 +25,10 @@ Jede Variante ist **eine einzige Datei**: Aufbau, Gestaltung und Technik, Schrif
 | Reservierungs-Popup | `RESERVIERUNGS-POPUP` |
 | Schwebender Burger-Knopf („Hunger? Jetzt reservieren“) | `res-schwebend` |
 | Speisekarte | `SPEISEKARTE` |
-| Logo-Platzhalter | `LOGO` |
+| Logo (Variante B: eingebettet, später als Datei) | `LOGO` |
+| Titelschrift (Variante B, umschaltbar mit ?schrift=anton/shoulders/ultra) | `TITELSCHRIFT` |
+| Öffnungs-Status („Wir öffnen in 10 Min.“ usw.) | `BALD_MINUTEN` |
+| Personen mit Minus/Plus | `MAX_PERSONEN` |
 | Foto-Platzhalter | `class="bild` |
 | Gelbe Fragezettel | `class="ph"` |
 
@@ -36,6 +39,7 @@ Jede Variante ist **eine einzige Datei**: Aufbau, Gestaltung und Technik, Schrif
 - [ ] Beispieldaten (Musterstadt, 0123 4567890, info@example.com) ersetzen
 - [ ] Logo und Fotos einsetzen
 - [ ] Reservierung an PHP-Datei anbinden (Mail an Restaurant + Eingangsbestätigung)
+- [ ] Schrift-Auswahl (Präsentation) entfernen
 - [ ] `noindex`-Zeile und den Präsentations-Knopf („Fragen ausblenden“, „Alle Varianten“) entfernen
 
 ## Lizenzen
