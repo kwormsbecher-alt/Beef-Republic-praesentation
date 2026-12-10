@@ -38,17 +38,12 @@
   --linie:#E3DAD2;
   --hero-text:#FFFFFF;
 }
-/* Dunkel-Modus: folgt automatisch der Handy-/PC-Einstellung */
+/* Dunkel-Modus: folgt NUR der Einstellung des Geräts (kein Knopf) */
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="hell"]){
+    :root{
     --bg:#151211; --flaeche:#1E1A19; --flaeche-2:#272221;
     --text:#F3EEEA; --text-leise:#B3A9A3; --linie:#342D2B;
   }
-}
-/* Manuelle Umschaltung per Knopf (wird NICHT gespeichert → kein Cookie nötig) */
-:root[data-theme="dunkel"]{
-  --bg:#151211; --flaeche:#1E1A19; --flaeche-2:#272221;
-  --text:#F3EEEA; --text-leise:#B3A9A3; --linie:#342D2B;
 }
 
 /* ===== GRUNDLAGEN ==================================================== */
@@ -238,9 +233,6 @@ body.ohne-fragen .ph{display:none}
       </ul>
     </nav>
     <div style="display:flex;gap:.2rem">
-      <button class="icon-btn" id="themaKnopf" aria-label="Hell/Dunkel umschalten" title="Hell/Dunkel">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-      </button>
       <button class="icon-btn burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menue">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -477,14 +469,6 @@ burger.onclick = () => { const auf = menue.classList.toggle("offen"); burger.set
   kopf.classList.add("fest"); };
 menue.querySelectorAll("a").forEach(a => a.onclick = () => { menue.classList.remove("offen"); burger.setAttribute("aria-expanded", false); });
 
-/* Hell/Dunkel-Knopf – absichtlich OHNE Speichern (kein localStorage/Cookie),
-   damit kein Cookie-Banner nötig ist. Beim nächsten Besuch gilt wieder
-   die Einstellung vom Handy/PC.                                        */
-document.getElementById("themaKnopf").onclick = () => {
-  const root = document.documentElement;
-  const istDunkel = root.dataset.theme ? root.dataset.theme==="dunkel" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = istDunkel ? "hell" : "dunkel";
-};
 
 /* Gelbe Fragezettel ein-/ausblenden (für die Präsentation) */
 document.getElementById("fragenKnopf").onclick = e => {
