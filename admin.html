@@ -59,6 +59,16 @@ h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spaci
 .chip{display:inline-flex;align-items:center;gap:.3rem;white-space:nowrap;background:var(--flaeche-2);border:1px solid var(--linie);border-radius:999px;padding:.35rem .7rem;font-size:.75rem;font-weight:600}
 .chip .icon{width:15px;height:15px}
 .chip:active{border-color:var(--rot)}
+.chip.sim{background:var(--frei);color:#04210f;border-color:var(--frei)}
+.chip.sim.laeuft{background:var(--reserviert);border-color:var(--reserviert);color:#2a1d00}
+/* Ereignis-Ticker */
+.ticker{background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;padding:.6rem .8rem;margin-bottom:1rem;font-size:.8rem;display:grid;gap:.25rem;max-height:9.5rem;overflow:hidden}
+.ticker:empty{display:none}
+.ticker div{display:flex;gap:.6rem;color:var(--leise)}
+.ticker div:first-child{color:var(--text);font-weight:600}
+.ticker b{font:400 1rem/1.2 "Bebas Neue";letter-spacing:.04em;min-width:3ch;color:var(--leise)}
+.leer-hinweis{background:var(--flaeche);border:1px dashed var(--linie);border-radius:14px;padding:.9rem 1rem;margin-bottom:1rem;font-size:.85rem;color:var(--leise);text-align:center}
+.leer-hinweis b{color:var(--text)}
 main{padding:1rem 1rem calc(var(--nav-h) + 1.5rem + env(safe-area-inset-bottom));max-width:980px;margin:0 auto}
 .seite[hidden]{display:none}
 .titel{font-size:1.9rem;margin:.2rem 0 .9rem}
@@ -151,6 +161,20 @@ svg .el:active{opacity:.75}
 .erledigt .zeile span:last-child{color:var(--leise);text-align:right}
 
 /* ===== KARTE & ZEITEN ================================================ */
+.karte-aktuell{background:var(--flaeche);border:1px solid var(--linie);border-radius:18px;overflow:hidden}
+.ka-kopf{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.8rem 1rem}
+.ka-kopf>div{display:flex;gap:.7rem;align-items:center;min-width:0}
+.ka-kopf>div>.icon{color:var(--rot);width:28px;height:28px}
+.ka-kopf b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ka-kopf small{color:var(--leise);font-size:.75rem}
+.ka-kopf .chip{text-decoration:none;color:var(--text)}
+#karteVorschau{display:block;width:100%;height:58svh;border:0;background:#fff}
+.karte-neu{display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.8rem;background:var(--rot);color:#fff;border-radius:14px;padding:1rem;font-weight:700;cursor:pointer}
+.karte-neu input{display:none}
+.version{display:flex;justify-content:space-between;align-items:center;gap:.6rem;background:var(--flaeche);border:1px solid var(--linie);border-radius:14px;padding:.7rem .9rem;margin-bottom:.5rem}
+.version b{display:block;font-size:.9rem}
+.version small{color:var(--leise);font-size:.75rem}
+.version .knoepfchen{display:flex;gap:.4rem;flex:0 0 auto}
 .karte-box{background:var(--flaeche);border:2px dashed var(--linie);border-radius:18px;padding:2rem 1.2rem;text-align:center;display:grid;gap:.8rem;justify-items:center}
 .karte-box>.icon{width:46px;height:46px;color:var(--rot)}
 .karte-box label{background:var(--rot);color:#fff;padding:.9rem 1.4rem;border-radius:12px;font-weight:700;cursor:pointer}
@@ -228,7 +252,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     </div>
     <button class="gaeste-knopf" id="gaesteKommen" type="button"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg><span><b>Gäste kommen</b><small>Tisch finden &amp; hinsetzen</small></span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg></button>
     <div class="demo-knoepfe">
-      <button class="chip" id="neueAnfrage"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M15 8h6" /> <path d="M18 5v6" /> <path d="M20.002 14.464a9 9 0 0 0 .738.863A1 1 0 0 1 20 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 8.75-5.332" /> </svg>Anfrage simulieren</button>
+      <button class="chip sim" id="simStart"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /> </svg><span>Tag simulieren</span></button>
+      <button class="chip" id="simTempo" title="Wie schnell die Uhr läuft"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /> </svg><span>Tempo 1×</span></button>
+      <button class="chip" id="simLeeren"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg>Leeren</button>
+      <button class="chip" id="neueAnfrage"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M15 8h6" /> <path d="M18 5v6" /> <path d="M20.002 14.464a9 9 0 0 0 .738.863A1 1 0 0 1 20 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 8.75-5.332" /> </svg>Anfrage</button>
       <button class="chip" data-vor="15"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z" /> <path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z" /> </svg>+15 Min</button>
       <button class="chip" data-vor="60"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 12 18z" /> <path d="M2 6a2 2 0 0 1 3.414-1.414l6 6a2 2 0 0 1 0 2.828l-6 6A2 2 0 0 1 2 18z" /> </svg>+1 Std</button>
     </div>
@@ -243,6 +270,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
         <div class="kz b"><b id="gBel">0</b><small>belegt</small></div>
         <div class="kz"><b id="gPl">0</b><small>Plätze frei</small></div>
       </div>
+      <div class="leer-hinweis" id="leerHinweis">Alles frei – noch keine Gäste.<br>Tippe oben auf <b>▶ Tag simulieren</b>, dann läuft ein ganzer Restaurant-Tag im Zeitraffer ab.</div>
+      <div class="ticker" id="ticker" aria-live="polite"></div>
       <div id="bereiche"></div>
     </section>
 
@@ -256,8 +285,14 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
     <!-- SPEISEKARTE -->
     <section class="seite" id="seite-karte" hidden>
       <h2 class="titel">Speisekarte</h2>
-      <div class="karte-box"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg><b id="karteName">Aktuell: speisekarte.pdf</b><span style="color:var(--leise)" id="karteStand"></span>
-        <label>Neue Karte (PDF) wählen<input type="file" accept="application/pdf" id="karteDatei"></label></div>
+      <div class="karte-aktuell">
+        <div class="ka-kopf"><div><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg><span><b id="karteName">speisekarte.pdf</b><small id="karteStand"></small></span></div>
+          <a class="chip" id="karteOeffnen" href="karte/speisekarte.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /> </svg>Öffnen</a></div>
+        <iframe id="karteVorschau" src="karte/speisekarte.pdf#view=FitH" title="Aktuelle Speisekarte"></iframe>
+      </div>
+      <label class="karte-neu"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> </svg>Neue Karte (PDF) hochladen<input type="file" accept="application/pdf" id="karteDatei"></label>
+      <h3 class="titel" style="font-size:1.4rem;margin-top:1.4rem">Frühere Versionen</h3>
+      <div id="karteVerlauf"><div class="leer">Noch keine früheren Versionen. Lade eine neue Karte hoch – die jetzige landet dann hier.</div></div>
       <div class="hinweis-box">Demo: nichts wird hochgeladen. Im echten System ersetzt PHP die PDF auf dem Server, die Website zeigt sofort das neue „Stand“-Datum.</div>
     </section>
 
@@ -352,14 +387,10 @@ const zufall = a => a[Math.floor(Math.random()*a.length)];
 const kurz = (s,n) => s.length > n ? s.slice(0,n-1) + "…" : s;
 function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("da"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("da"),2600); }
 
-/* --- Plätze anlegen + Startzustand würfeln --------------------------- */
+/* --- Plätze anlegen – Start: alles leer ------------------------------ */
 const plaetze = [];
 RAEUME.forEach(r => r.plaetze.forEach(p => plaetze.push(Object.assign(p, {raum:r.id, raumName:r.name, status:"frei"}))));
-plaetze.forEach(p => {
-  const x = Math.random();
-  if (x < .27) Object.assign(p, {status:"belegt", seit:plusMin(jetzt,-Math.floor(Math.random()*105)), personen:Math.max(1,p.p-Math.floor(Math.random()*2)), name:zufall(NAMEN)});
-  else if (x < .42) Object.assign(p, {status:"reserviert", name:zufall(NAMEN), personen:p.p, um:plusMin(jetzt,15*(1+Math.floor(Math.random()*10)))});
-});
+const ende = p => plusMin(p.seit, p.dauer || SITZDAUER_MIN);   // wann ein belegter Platz wieder frei wird
 const anfragen = [];
 let gruppenNr = 1;
 function neueAnfrage(still){
@@ -546,7 +577,7 @@ function platzAktionen(p){
     box.append(btn("a-grau","Reservierung stornieren", () => { g.forEach(x=>Object.assign(x,{status:"frei", gruppe:null})); toast(`Storniert – ${g.map(x=>x.id).join(", ")} wieder frei`); }));
   }
   if (p.status==="belegt") {
-    const rest = Math.max(0, Math.round((p.seit.getTime()+SITZDAUER_MIN*60000-jetzt.getTime())/60000));
+    const rest = Math.max(0, Math.round((ende(p).getTime()-jetzt.getTime())/60000));
     sub += `belegt: ${p.name||"Gäste"} seit ${zeit(p.seit)} · noch ${Math.floor(rest/60)}:${String(rest%60).padStart(2,"0")} h`;
     box.append(btn("a-gruen","● Gäste gegangen → frei", () => { Object.assign(p,{status:"frei", gruppe:null}); toast(`${p.id} ist frei`); }));
     box.append(btn("a-grau","+30 Min verlängern", () => { p.seit = plusMin(p.seit,30); toast(`${p.id} +30 Min`); }));
@@ -646,12 +677,13 @@ $("blattDlg").addEventListener("click", e => { if (e.target.id==="blattDlg") sch
 /* --- Uhr: belegte Plätze nach SITZDAUER automatisch frei -------------- */
 function vorspulen(min, still){
   jetzt = plusMin(jetzt, min); const frei = [];
-  plaetze.forEach(p => { if (p.status==="belegt" && p.seit.getTime()+SITZDAUER_MIN*60000 <= jetzt.getTime()) { Object.assign(p,{status:"frei", gruppe:null}); frei.push(p.id); } });
-  if (!still || frei.length) toast(frei.length ? `⏱ Automatisch frei: ${frei.join(", ")}` : `⏱ +${min} Min`);
+  plaetze.forEach(p => { if (p.status==="belegt" && ende(p) <= jetzt) { Object.assign(p,{status:"frei", gruppe:null, dauer:null}); frei.push(p.id); } });
+  if (simTimer) { if (frei.length) log(`Gäste gegangen → ${frei.join(", ")} wieder frei`); }
+  else if (!still || frei.length) toast(frei.length ? `⏱ Automatisch frei: ${frei.join(", ")}` : `⏱ +${min} Min`);
   zeichnen();
 }
 document.querySelectorAll("[data-vor]").forEach(b => b.onclick = () => vorspulen(+b.dataset.vor));
-setInterval(() => vorspulen(1, true), 60000);
+setInterval(() => { if (!simTimer) vorspulen(1, true); }, 60000);
 $("neueAnfrage").onclick = () => neueAnfrage();
 $("gaesteKommen").onclick = () => gaesteKommen();
 
@@ -663,14 +695,87 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
 });
 
 /* --- Speisekarte & Zeiten (Demo) -------------------------------------- */
-$("karteStand").textContent = "Stand: " + new Date().toLocaleDateString("de-DE");
-$("karteDatei").onchange = e => { const f = e.target.files[0]; if (!f) return; $("karteName").textContent = "Neu: " + f.name;
-  $("karteStand").textContent = "Stand: " + new Date().toLocaleDateString("de-DE") + " (Demo)"; toast("✔ Karte getauscht (Demo)"); };
+/* Speisekarte: aktuelle ansehen, neue hochladen, frühere ansehen/zurückholen.
+   Demo: Dateien bleiben nur auf diesem Gerät im Speicher (nichts wird hochgeladen). */
+const stand = new Date(); stand.setDate(stand.getDate()-21);
+let karteAktuell = {name:"speisekarte.pdf", url:"karte/speisekarte.pdf", datum:stand};
+const karteVerlauf = [];
+function karteZeigen(){
+  $("karteName").textContent = karteAktuell.name;
+  $("karteStand").textContent = "Online seit " + karteAktuell.datum.toLocaleDateString("de-DE") + " · so sehen es die Gäste";
+  $("karteVorschau").src = karteAktuell.url + "#view=FitH"; $("karteOeffnen").href = karteAktuell.url;
+  $("karteVerlauf").innerHTML = karteVerlauf.length ? "" : '<div class="leer">Noch keine früheren Versionen. Lade eine neue Karte hoch – die jetzige landet dann hier.</div>';
+  karteVerlauf.forEach((k,i) => {
+    const el = document.createElement("div"); el.className = "version";
+    el.innerHTML = `<div><b></b><small>online vom ${k.datum.toLocaleDateString("de-DE")} bis ${k.bis.toLocaleDateString("de-DE")}</small></div><div class="knoepfchen"><a class="chip" target="_blank" rel="noopener" href="${k.url}">Ansehen</a><button class="chip">Zurückholen</button></div>`;
+    el.querySelector("b").textContent = k.name;
+    el.querySelector("button").onclick = () => { karteVerlauf.splice(i,1); karteVerlauf.unshift({...karteAktuell, bis:new Date()}); karteAktuell = {...k, datum:new Date()}; karteZeigen(); toast("✔ Frühere Karte ist wieder online (Demo)"); };
+    $("karteVerlauf").appendChild(el);
+  });
+}
+$("karteDatei").onchange = e => { const f = e.target.files[0]; if (!f) return;
+  karteVerlauf.unshift({...karteAktuell, bis:new Date()});
+  karteAktuell = {name:f.name, url:URL.createObjectURL(f), datum:new Date()};
+  e.target.value = ""; karteZeigen(); toast("✔ Neue Karte ist online (Demo) – die alte findest du unten"); };
+karteZeigen();
 $("zeiten").innerHTML = [["Mo","",""],["Di","11:30–14:00","17:00–22:00"],["Mi","11:30–14:00","17:00–22:00"],["Do","11:30–14:00","17:00–22:00"],["Fr","11:30–14:00","17:00–22:00"],["Sa","11:30–22:00",""],["So","11:30–20:00",""]]
   .map(([t,a,b]) => `<div class="zeit-zeile"><b>${t}</b><input value="${a}" placeholder="Ruhetag"><input value="${b}" placeholder="–"></div>`).join("");
 
-/* --- Start ----------------------------------------------------------- */
-neueAnfrage(true); neueAnfrage(true); neueAnfrage(true);
+/* =====================================================================
+   TAG SIMULIEREN – Zeitraffer von 11:30 bis 22:00.
+   Mittags und abends kommen mehr Gäste. Online-Anfragen landen bei
+   "Anfragen" und müssen von Hand bestätigt werden (wie im echten Leben).
+   Reservierte Gäste kommen zu ihrer Uhrzeit (manche gar nicht).
+   ===================================================================== */
+const TEMPI = [[1000,"1×"],[350,"3×"],[120,"8×"]];   // Millisekunden pro Restaurant-Minute
+let simTimer = null, tempoNr = 0;
+function log(text){ const t = $("ticker"); const d = document.createElement("div"); d.innerHTML = `<b>${zeit(jetzt)}</b><span></span>`; d.querySelector("span").textContent = text;
+  t.prepend(d); while (t.children.length > 6) t.lastChild.remove(); }
+function andrang(){   // Wahrscheinlichkeit pro Minute, dass Laufkundschaft kommt
+  const m = jetzt.getHours()*60 + jetzt.getMinutes();
+  if (m >= 12*60 && m < 13*60+30) return .22;
+  if (m >= 18*60 && m < 20*60+30) return .26;
+  if (m >= 17*60 && m < 21*60+30) return .12;
+  return .05;
+}
+function simSchritt(){
+  vorspulen(1, true);
+  // reservierte Gäste kommen (meist pünktlich, manche später, ~10 % gar nicht)
+  plaetze.filter(p => p.status==="reserviert" && !p.simGeprueft && p.um <= jetzt).forEach(p => {
+    const g = gruppeVon(p); g.forEach(x => x.simGeprueft = true);
+    if (Math.random() < .1) { log(`${p.name} ist nicht gekommen (${g.map(x=>x.id).join(" + ")}) – gelbes „!“`); return; }
+    setTimeout(() => { if (p.status!=="reserviert") return; g.forEach(x => Object.assign(x,{status:"belegt", seit:new Date(jetzt), dauer:70+Math.floor(Math.random()*60)})); log(`${p.name} ist da → ${g.map(x=>x.id).join(" + ")} belegt`); zeichnen(); }, Math.random()*8*TEMPI[tempoNr][0]);
+  });
+  // Laufkundschaft
+  if (Math.random() < andrang()) {
+    const g = {name: zufall(NAMEN), personen: zufall([1,2,2,2,3,4,4,5,6]), kinder: zufall([0,0,0,0,1]), bereich: zufall(["","","","gastraum","terrasse","lounge"]), aufteilen:false, wunsch:""};
+    const {einzeln, paare} = vorschlaege(g);
+    const v = [...einzeln, ...paare].map(v => ({...v, w: v.wert + (v.liste.length>1?15:0)})).sort((x,y)=>x.w-y.w)[0];
+    if (v) { v.liste.forEach(p => Object.assign(p,{status:"belegt", seit:new Date(jetzt), dauer:60+Math.floor(Math.random()*70), name:g.name, personen:bedarf(g), gruppe:v.liste.length>1?gruppenNr:null}));
+      if (v.liste.length>1) gruppenNr++; log(`Laufkundschaft ${g.name} (${bedarf(g)}) → ${v.liste.map(p=>p.id).join(" + ")}`); }
+    else log(`${g.name} (${bedarf(g)}) – kein Platz frei, leider abgewiesen`);
+  }
+  // Online-Anfragen
+  if (Math.random() < .035 && jetzt.getHours() < 21) { neueAnfrage(true); log(`🔔 Neue Online-Anfrage von ${anfragen[0].name} (${bedarf(anfragen[0])})`); }
+  // Feierabend
+  if (jetzt.getHours() >= 22) { simStop(); log("Feierabend – Küche zu. 🍻"); toast("Simulierter Tag ist vorbei"); }
+  zeichnen();
+}
+function simStart(){
+  if (!simTimer && (jetzt.getHours() < 11 || jetzt.getHours() >= 22 || !$("ticker").children.length)) { jetzt = new Date(); jetzt.setHours(11,30,0,0); log("Türen auf – der Tag beginnt."); }
+  simTimer = setInterval(simSchritt, TEMPI[tempoNr][0]);
+  $("simStart").classList.add("laeuft"); $("simStart").querySelector("span").textContent = "Pause";
+  $("leerHinweis").hidden = true; zeichnen();
+}
+function simStop(){ clearInterval(simTimer); simTimer = null; $("simStart").classList.remove("laeuft"); $("simStart").querySelector("span").textContent = "Weiter simulieren"; }
+$("simStart").onclick = () => simTimer ? simStop() : simStart();
+$("simTempo").onclick = () => { tempoNr = (tempoNr+1) % TEMPI.length; $("simTempo").querySelector("span").textContent = "Tempo " + TEMPI[tempoNr][1];
+  if (simTimer) { clearInterval(simTimer); simTimer = setInterval(simSchritt, TEMPI[tempoNr][0]); } };
+$("simLeeren").onclick = () => { simStop(); $("simStart").querySelector("span").textContent = "Tag simulieren";
+  plaetze.forEach(p => Object.assign(p,{status:"frei", gruppe:null, name:"", dauer:null, simGeprueft:false, notiz:""})); anfragen.length = 0;
+  $("ticker").innerHTML = ""; $("leerHinweis").hidden = false; jetzt = new Date(); jetzt.setSeconds(0,0); zeichnen(); toast("Alles geleert"); };
+
+/* --- Start: alles leer ----------------------------------------------- */
 $("loginForm").onsubmit = e => { e.preventDefault(); $("login").hidden = true; $("app").hidden = false; zeichnen(); };
 </script>
 </body>
